@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "statreel"
+version = "0.1.0"
+description = "Reproducible, code-driven statistical explainers for vertical video."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "numpy>=1.26",
+    "Pillow>=10.3",
+]
+
+[project.optional-dependencies]
+video = ["imageio-ffmpeg>=0.5.1"]
+
+[project.scripts]
+statreel = "statreel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["statreel*"]
